@@ -241,18 +241,52 @@
         const demoBtn = p.demoUrl
           ? `<a href="${p.demoUrl}" target="_blank" rel="noopener" class="btn btn-outline-brown">${p.demoLabel || '在线体验 Demo ↗'}</a>`
           : '';
-        const secDemoBtn = p.secondaryDemoUrl
-          ? `<a href="${p.secondaryDemoUrl}" target="_blank" rel="noopener" class="btn btn-ghost">${p.secondaryDemoLabel || '动作体验 ↗'}</a>`
-          : '';
-        const videoBtn = p.promoVideo
-          ? `<button type="button" class="btn btn-ghost promo-trigger-btn" data-open-video="${p.id}">▶ 观看 33s 宣传片</button>`
-          : '';
+
+        const coverBlock = `
+          <a class="featured-media" href="${caseUrl}" ${targetAttrs} aria-label="打开 ${p.title} 深度复盘页面">
+            ${mediaHtml}
+          </a>`;
+
+        const leftMediaHtml = p.promoVideo
+          ? `
+            <div class="featured-media-stack">
+              ${coverBlock}
+              <div class="featured-promo-inline">
+                <div class="featured-promo-player">
+                  <video controls playsinline preload="metadata" poster="${p.promoVideo.poster}">
+                    <source src="${p.promoVideo.src}" type="video/mp4">
+                    您的浏览器暂不支持 HTML5 视频播放。
+                  </video>
+                  <span class="promo-duration-pill">${p.promoVideo.duration || '00:33'} · 含 BGM</span>
+                  <button type="button" class="promo-play-overlay" aria-label="直接播放 ${p.title} 宣传片">
+                    <span class="promo-play-circle">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+                    </span>
+                  </button>
+                </div>
+                <div class="featured-promo-meta">
+                  <span class="badge-soft">33s 实机宣传片</span>
+                  <h4>Mac 桌面实机演示（含 BGM）</h4>
+                  ${
+                    p.promoVideo.chapters
+                      ? `<ul class="featured-promo-list">${p.promoVideo.chapters
+                          .map(([t, txt]) => {
+                            const parts = String(t).split(':').map(Number);
+                            const sec = parts.length === 2 ? parts[0] * 60 + parts[1] : 0;
+                            return `<li data-seek-sec="${sec}" role="button" tabindex="0" title="跳转到 ${t} 播放"><span class="promo-time">${t}</span><span>${txt.split('：')[0]}</span></li>`;
+                          })
+                          .join('')}</ul>`
+                      : `<p>${p.promoVideo.desc}</p>`
+                  }
+                  <p class="featured-promo-hint">点击视频或章节时间直接播放 · 右下角支持全屏</p>
+                </div>
+              </div>
+            </div>`
+          : coverBlock;
 
         return `
-          <article class="featured-card ${PAGE === 'home' ? 'reveal' : ''}">
-            <a class="featured-media" href="${caseUrl}" ${targetAttrs} aria-label="打开 ${p.title} 深度复盘页面">
-              ${mediaHtml}
-            </a>
+          <article class="featured-card ${p.promoVideo ? 'has-promo-stack' : ''} ${PAGE === 'home' ? 'reveal' : ''}">
+            ${leftMediaHtml}
             <div class="featured-body">
               <div class="featured-meta-row">
                 <span class="badge-brown">0${idx + 1} · ${p.badge}</span>
@@ -264,8 +298,6 @@
               <div class="featured-actions">
                 <a href="${caseUrl}" ${targetAttrs} class="btn btn-primary">阅读完整复盘 ${arrow}</a>
                 ${demoBtn}
-                ${secDemoBtn}
-                ${videoBtn}
               </div>
             </div>
           </article>
@@ -273,10 +305,31 @@
       })
       .join('');
 
-    $$('[data-open-video]', container).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const proj = DATA.featuredProjects.find((x) => x.id === btn.dataset.openVideo);
-        if (proj) openVideoModal(proj);
+    $$('.featured-promo-inline', container).forEach((wrap) => {
+      const box = $('.featured-promo-player', wrap);
+      const video = $('video', wrap);
+      const overlay = $('.promo-play-overlay', wrap);
+      if (!video || !box) return;
+      if (overlay) {
+        overlay.addEventListener('click', () => {
+          video.play().catch(() => {});
+        });
+      }
+      video.addEventListener('play', () => box.classList.add('is-playing'));
+      video.addEventListener('ended', () => box.classList.remove('is-playing'));
+      $$('[data-seek-sec]', wrap).forEach((li) => {
+        const jump = () => {
+          const sec = Number(li.dataset.seekSec || 0);
+          video.currentTime = sec;
+          video.play().catch(() => {});
+        };
+        li.addEventListener('click', jump);
+        li.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            jump();
+          }
+        });
       });
     });
   }
