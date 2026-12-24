@@ -8,10 +8,10 @@ window.PORTFOLIO_DATA = {
      1. 首屏 18 张环形视觉墙素材（1:1 复刻原视频开场视觉节奏）
      ------------------------------------------------------------------------ */
   heroRing: [
-    { img: './assets/img/mime-cover.jpg', label: 'Mi&Me 咪咪之家', action: { type: 'case', id: 'mime-home' } },
+    { img: './assets/img/mime-cover.jpg', label: 'MiMepet 咪咪之家 v9', action: { type: 'case', id: 'mime-home' } },
     { img: './assets/img/pawtrait-ui.jpg', label: 'Pawtrait 宠物卡通肖像画', action: { type: 'demo', id: 'pawtrait' } },
     { img: './assets/img/zju-reimburse.jpg', label: '浙大材化报销', action: { type: 'case', id: 'zju-reimburse' } },
-    { img: './assets/img/mime-house.jpg', label: '咪咪之家客厅', action: { type: 'case', id: 'mime-home' } },
+    { img: './assets/img/mime-house.jpg', label: '奶油花园小屋', action: { type: 'case', id: 'mime-home' } },
     { img: './assets/img/blacksoil-guide.jpg', label: '宏基因组生信复现手册', action: { type: 'demo', id: 'blacksoil-guide' } },
     { img: './assets/img/ext/soil-poster.jpg', label: '世界土壤日主视觉', action: { type: 'ext', index: 3 } },
     { img: './assets/img/ext/season-spring.jpg', label: '二十四节气 · 立春', action: { type: 'ext', index: 0 } },
@@ -25,7 +25,7 @@ window.PORTFOLIO_DATA = {
     { img: './assets/img/ext/teens-byline.jpg', label: '《科学少年》科普约稿', action: { type: 'ext', index: 4 } },
     { img: './assets/img/ext/thesis-tree.jpg', label: '117 叶系统发育树', action: { type: 'ext', index: 2 } },
     { img: './assets/img/ext/season-cold.jpg', label: '二十四节气 · 大寒', action: { type: 'ext', index: 0 } },
-    { img: './assets/img/mime-v4-ai.jpg', label: 'AI 形象风格验证', action: { type: 'case', id: 'mime-home' } }
+    { img: './assets/img/mime-v9-mac-actions.jpg', label: '青蛙 · 18 种高拟真动作', action: { type: 'case', id: 'mime-home' } }
   ],
 
   /* ------------------------------------------------------------------------
@@ -35,63 +35,65 @@ window.PORTFOLIO_DATA = {
     {
       id: 'mime-home',
       badge: 'C 端 AI 产品 · 个人独立打造',
-      period: '2026.12 · 完整 PRD + v1→v6 迭代 + Mac 原生应用',
-      title: 'Mi&Me 咪咪之家｜把自家猫咪带进桌面的 AI 情感陪伴产品',
+      period: '2026.12 · 完整 PRD + v1→v9 九轮迭代 + 原生 Mac 应用',
+      title: 'MiMepet 咪咪之家｜把自家猫咪带进桌面的 AI 情感陪伴产品',
       summary:
-        '围绕养猫人“工作时想被自家猫安静陪伴”的真实情感诉求，完成 4 款竞品拆解与 10 章 PRD，明确切分 AI 生成与本地程序边界，经历 6 轮版本重构收敛为商业级画廊融合版与原生 Mac 应用。',
+        '围绕养猫人“工作时想被自家猫安静陪伴”的真实情感诉求，完成 4 款竞品拆解与 10 章 PRD，明确切分 AI 生成与本地程序边界，历经 9 轮持续迭代打磨至柔光写实/水彩双风格、18 种高拟真桌面陪伴动作（同步敲键、窗口跟随扒窗沿、追视鼠标、舔爪、连点五次哈气）、5 主题奶油花园小屋与原生 Mac 应用。',
       cover: './assets/img/mime-house.jpg',
-      coverAlt: 'Mi&Me 咪咪之家欧式客厅与桌面宠物交互界面',
+      coverAlt: 'MiMepet 咪咪之家 v9 奶油花园小屋与柔光写实青蛙交互界面',
       demoUrl: './demos/mime-home/index.html',
-      demoLabel: '在线体验大众展示版 ↗',
+      demoLabel: '在线体验 v9 完整版 ↗',
+      secondaryDemoUrl: './demos/mime-home/actions.html',
+      secondaryDemoLabel: '试玩 18 种动作实验室 ↗',
       highlights: [
         { k: '核心方法', v: 'AI 与本地确定性边界切分' },
-        { k: '迭代深度', v: 'v1 → v6 六轮架构收敛' },
-        { k: '验证体系', v: '6 项验收用例 + 10 人单盲实验' },
-        { k: '矩阵拆分', v: '独立孵化 Pawtrait 肖像画室' }
+        { k: '迭代深度', v: 'v1 → v9 九轮深度演进' },
+        { k: '拟真交互', v: '写实/水彩双风格 · 18 种动作' },
+        { k: '原生体验', v: 'Mac 窗口跟随 + 5 主题小屋' }
       ],
       kpis: [
-        { k: '产品角色', v: '独立产品规划 / PRD / 原型与迭代' },
-        { k: '迭代版本', v: '6 个里程碑版本 + 原生 macOS .app' },
-        { k: '架构原则', v: '零 API 强制依赖 · 断网可用 · 隐私不出本机' },
-        { k: '验证设计', v: '10 位养猫人 × 7 天单盲对照留存验证' }
+        { k: '产品角色', v: '独立产品规划 / PRD / 原型与 9 轮迭代' },
+        { k: '拟真动作', v: '18 种工作与日常姿态 + 同步敲键 & 窗口跟随' },
+        { k: '空间体系', v: '5 套手绘主题小屋（奶油花园 18 图毛毡墙）' },
+        { k: '架构原则', v: '零 API 强制依赖 · 断网可用 · 隐私不出本机' }
       ],
       why: {
         lead: '市面上已有不少桌面宠物与 AI 宠物生成工具，但真正在电脑前工作一周，就会发现两个决定“留不留得住”的断层：一是换个动作就像换了只陌生猫，失去个体辨识感；二是工作陪伴与情感回忆割裂，且频繁弹窗会直接导致用户关闭应用。',
         beforeTitle: '现有方案的典型局限',
         beforePoints: [
-          'Nekko / Desktop Pet：换动作容易丢失花纹与神态特征，缺乏“主人逐项锁定特征”的确认机制。',
+          'Nekko / Desktop Pet：换动作容易丢失花纹与神态特征，缺乏“主人逐项锁定特征”的确认机制，也缺少与当前工作窗口的自然贴合。',
           '部分 AI 桌宠强依赖云端 API：生成慢、成本不可控，断网即不可用，隐私边界模糊。',
           '大肥鱼 / MyPet：偏虚拟房间养成，缺少把真实合照、熟悉物件与桌面工作无缝连通的连续感。'
         ],
-        afterTitle: 'Mi&Me 的核心产品破局',
+        afterTitle: 'MiMepet 咪咪之家的核心产品破局',
         afterPoints: [
-          '先让主人确认“这就是自家猫”，再通过零畸形分层动画（MiRig）驱动动作，单动作失败可隔离重试而不换猫。',
-          '明确“AI 负责形象/语言/声音，本地程序负责移动/静音/避让/隐私”的混合架构，断网仍可陪伴。',
-          '从 v4 试水付费 API 后果断做减法，v5–v6 转向零 API 免费画室 + .mimepet 通用档案，打通桌面与欧式小屋。'
+          '从实拍并排对照锁定自家猫特征，到 v9 上线「柔光写实 × 水彩」双风格与 18 种连续拟真动作（同步敲键、扒窗沿、追视鼠标、舔爪、踩奶、连点五次炸毛哈气）。',
+          '明确“AI 负责形象/语言/声音，本地程序负责窗口吸附/键鼠感知/静音/隐私”的混合架构，断网仍可低打扰陪伴。',
+          '打通爪印肖像画室、.mimepet 通用档案与 5 主题奶油花园小屋（18 图毛毡照片墙 + 拆礼物下班清单），兼顾情感温度与职场克制。'
         ]
       },
-      howCaption: 'Mi&Me 咪咪之家：从照片锚定到离线陪伴与小屋连通的 5 步产品链路',
+      howCaption: 'MiMepet 咪咪之家 v9：从实拍对照到 18 种高拟真桌面陪伴与五主题小屋连通的 5 步产品链路',
       realExperience: {
-        title: '真实用户体验实拍：我自己每天在 Mac 桌面跑起来的产品闭环',
-        desc: '比起概念原型图，以下三张实机截图记录了 Mi&Me 咪咪之家在真实 macOS 办公环境中的日常使用状态——从写文档/做原型时右下角的低打扰常驻陪伴，到下班后点开原生窗口翻看成长时间线照片墙（点击任意截图可放大并左右滑动查看细节）：',
+        title: '真实用户体验与 Mac 实测：每天在真实桌面跑起来的产品闭环',
+        desc: '比起概念原型图，以下三组实机记录展示了 MiMepet 咪咪之家在真实 macOS 办公环境中的日常陪伴状态——从 v9 新增的 6 组高拟真桌面动作（同步敲键、扒住窗沿、舔爪、踩奶、蜷睡与连点五次哈气），到写文档时右下角低打扰陪伴与 31 段成长时间线照片墙（点击任意截图可放大并左右滑动查看细节）：',
         items: [
           {
+            img: './assets/img/mime-v9-mac-actions.jpg',
+            badge: 'v9 实测 · 6 组高拟真桌面动作',
+            title: '同步敲键、扒住窗沿、舔爪与炸毛哈气',
+            caption: 'v9 原生 macOS 实测动作组图：青蛙能感知按键同步敲小键盘、吸附并扒住活跃窗口边缘，闲暇时自主舔爪、踩奶、蜷睡，连点五次还会触发「棘背龙哈气」彩蛋与真实音效。'
+          },
+          {
             img: './assets/img/mime-exp-desktop.jpg',
-            badge: '场景 01 · 工作桌面低打扰陪伴',
+            badge: '场景 02 · 工作桌面低打扰陪伴',
             title: '专注工作时，安静停在屏幕右下角',
             caption: '真实 macOS 工作桌面实拍：在打开 IDE 与文档窗口处理日常任务时，青蛙与小木屋安静常驻在桌面右下角，不遮挡文字输入、不主动弹窗、可随时右键静音或隐藏。'
           },
           {
             img: './assets/img/mime-exp-wall.jpg',
-            badge: '场景 02 · 原生窗口情感回忆墙',
+            badge: '场景 03 · 原生窗口情感回忆墙',
             title: '成长时间线 + 故事编辑 + 一键挂上小屋墙',
-            caption: 'macOS 原生窗口内的「我们的照片墙」：按时间线收录 31 段真实猫咪成长回忆，支持随时写下新故事、编辑文案或一键挂到小屋客厅相框中。'
-          },
-          {
-            img: './assets/img/mime-exp-companion.jpg',
-            badge: '场景 03 · 画室与原生桌宠一致体验',
-            title: '同一套形象，从画室无缝落进真实桌面',
-            caption: '原生 Mac 桌宠与封面画室同屏运行实拍：在画室确认外貌与画风后，导出的桌宠与小木屋在真实系统桌面保持完全一致的手绘质感与神态。'
+            caption: 'macOS 原生窗口内的「我们的照片墙」：按时间线收录 31 段真实猫咪成长回忆，支持随时写下新故事、编辑文案或一键挂到小屋客厅相框与奶油花园 18 图毛毡板上。'
           }
         ]
       },
@@ -123,28 +125,28 @@ window.PORTFOLIO_DATA = {
           <rect x="364" y="22" width="152" height="148" rx="14" fill="#F2EBE4" stroke="#5C4033" stroke-width="1.5"/>
           <rect x="376" y="34" width="52" height="20" rx="10" fill="#5C4033"/>
           <text x="402" y="48" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="600">STEP 03</text>
-          <text x="376" y="76" fill="#1C1917" font-size="13.5" font-weight="600">MiRig 分层动作</text>
-          <text x="376" y="98" fill="#57534E" font-size="11">四格手绘透明分层</text>
-          <text x="376" y="115" fill="#57534E" font-size="11">驱动 7 种零畸形姿</text>
-          <text x="376" y="132" fill="#57534E" font-size="11">态（摸头/招手/打盹）</text>
-          <text x="376" y="156" fill="#432D23" font-size="10" font-weight="600">单动作异常隔离重试</text>
+          <text x="376" y="76" fill="#1C1917" font-size="13.5" font-weight="600">MiRig 18 种拟态</text>
+          <text x="376" y="98" fill="#57534E" font-size="11">写实/水彩双风格与</text>
+          <text x="376" y="115" fill="#57534E" font-size="11">18 种高拟真姿态</text>
+          <text x="376" y="132" fill="#57534E" font-size="11">（敲键/扒窗/舔爪）</text>
+          <text x="376" y="156" fill="#432D23" font-size="10" font-weight="600">多关节步态 · 哈气彩蛋</text>
           <line x1="516" y1="96" x2="540" y2="96" stroke="#5C4033" stroke-width="1.5" marker-end="url(#arr-m)"/>
           <rect x="542" y="22" width="152" height="148" rx="14" fill="#FFFFFF" stroke="#DFD2C5" stroke-width="1.4"/>
           <rect x="554" y="34" width="52" height="20" rx="10" fill="#5C4033"/>
           <text x="580" y="48" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="600">STEP 04</text>
-          <text x="554" y="76" fill="#1C1917" font-size="13.5" font-weight="600">低打扰桌面陪伴</text>
-          <text x="554" y="98" fill="#57534E" font-size="11">本地程序调度动作、</text>
-          <text x="554" y="115" fill="#57534E" font-size="11">透明区点击穿透、</text>
-          <text x="554" y="132" fill="#57534E" font-size="11">随时静音与一键隐藏</text>
+          <text x="554" y="76" fill="#1C1917" font-size="13.5" font-weight="600">窗口跟随与感知</text>
+          <text x="554" y="98" fill="#57534E" font-size="11">Mac 原生窗口贴边</text>
+          <text x="554" y="115" fill="#57534E" font-size="11">与全局键鼠感知，</text>
+          <text x="554" y="132" fill="#57534E" font-size="11">随时静音一键隐藏</text>
           <text x="554" y="156" fill="#5C4033" font-size="10" font-weight="600">隐藏停渲染 · 断网可用</text>
           <line x1="694" y1="96" x2="718" y2="96" stroke="#5C4033" stroke-width="1.5" marker-end="url(#arr-m)"/>
           <rect x="720" y="22" width="152" height="148" rx="14" fill="#FFFFFF" stroke="#DFD2C5" stroke-width="1.4"/>
           <rect x="732" y="34" width="52" height="20" rx="10" fill="#5C4033"/>
           <text x="758" y="48" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="600">STEP 05</text>
-          <text x="732" y="76" fill="#1C1917" font-size="13.5" font-weight="600">小屋与通用档案</text>
+          <text x="732" y="76" fill="#1C1917" font-size="13.5" font-weight="600">五主题奶油小屋</text>
           <text x="732" y="98" fill="#57534E" font-size="11">通过 .mimepet 档案</text>
-          <text x="732" y="115" fill="#57534E" font-size="11">连通桌面、四主题</text>
-          <text x="732" y="132" fill="#57534E" font-size="11">小屋、照片墙与花园</text>
+          <text x="732" y="115" fill="#57534E" font-size="11">连通 5 套小屋、18 图</text>
+          <text x="732" y="132" fill="#57534E" font-size="11">毛毡照片墙与礼盒</text>
           <text x="732" y="156" fill="#5C4033" font-size="10" font-weight="600">与 Pawtrait 数据互通</text>
         </svg>
       `,
@@ -177,16 +179,17 @@ window.PORTFOLIO_DATA = {
           ]
         }
       ],
-      timelineTitle: '从想法到商业级画廊版：v1 → v6 关键迭代决策',
+      timelineTitle: '从低保真到高拟真原生桌宠：v1 → v9 九轮关键迭代决策',
       timeline: [
         { ver: 'v1–v2', title: '低保真与原生桌宠破冰', desc: '验证手绘青蛙四姿态、5 种画风滤镜与 Apple Silicon 本地签名桌面应用，跑通右键互动与低打扰隐藏。' },
-        { ver: 'v3–v4', title: '小屋连通与 AI 画室试水', desc: 'v3 打通四主题小屋与照片墙；v4 接入 OpenAI API 跑通真实猫照生图，并验证四格手绘分层动画（MiRig）消除矢量畸形。' },
-        { ver: 'v5–v6', title: '去 API 免费合一与画廊升级', desc: '去掉高门槛付费 API，融合爪印画廊美学与 5 种装裱画幅，并拆出不含私人合照的大众免费展示版便于公开传播。' }
+        { ver: 'v3–v4', title: '小屋连通与 AI 画室试水', desc: 'v3 打通四主题小屋与照片墙；v4 接入图像 API 跑通真实猫照生图，并建立四格手绘分层动画（MiRig）消除矢量畸形。' },
+        { ver: 'v5–v6', title: '去 API 免费合一与画廊升级', desc: '果断移除付费 API 门槛，融合爪印画廊美学与 5 种装裱画幅，并拆出零私人照片的大众免费展示版便于公开传播。' },
+        { ver: 'v7–v9', title: '柔光写实、18 动作与奶油花园', desc: '上线柔光写实/水彩双风格与并排实拍对照；扩展至 18 种拟真动作（同步敲键、窗口跟随扒窗沿、舔爪、多关节步态、连点五次哈气）与 5 主题奶油花园 18 图毛毡墙。' }
       ],
       gallery: [
         { img: './assets/img/mime-v1.jpg', caption: 'v1 初期：四姿态概念与绘本风验证' },
-        { img: './assets/img/mime-v4-ai.jpg', caption: 'v4 阶段：实拍对照与 AI 风格一致性验证' },
-        { img: './assets/img/mime-studio.jpg', caption: 'v6 终版：爪印画廊融合版与 5 种装裱画幅' }
+        { img: './assets/img/mime-studio.jpg', caption: 'v6–v8：爪印画廊融合、写实/水彩双风格与奶油花园' },
+        { img: './assets/img/mime-v9-actions.jpg', caption: 'v9 终版：青蛙 18 种动作实验室（同步敲键 / 扒窗沿 / 舔爪 / 哈气）' }
       ],
       evalSection: {
         title: '首版验收用例与单盲用户验证体系',
@@ -368,28 +371,30 @@ window.PORTFOLIO_DATA = {
   personalDemos: [
     {
       id: 'mime-home',
-      tag: 'C 端情感陪伴 · 桌面应用 & Web',
-      title: 'Mi&Me 咪咪之家',
-      oneLiner: '从一张真实宠物照片出发，把自家猫咪变成陪伴工作、支持 7 种零畸形动作并可进入温馨小屋互动的离线桌宠产品。',
-      img: './assets/img/mime-cover.jpg',
+      tag: 'C 端情感陪伴 · v9 桌面应用 & Web',
+      title: 'MiMepet 咪咪之家（v9）',
+      oneLiner: '从一张真实宠物照片出发，历经 9 轮迭代打磨出柔光写实/水彩双风格、18 种高拟真桌面陪伴动作（同步敲键/扒窗沿/舔爪/哈气）与 5 主题奶油花园小屋的离线桌宠产品。',
+      img: './assets/img/mime-house.jpg',
       realGallery: [
-        { img: './assets/img/mime-exp-desktop.jpg', caption: '真实 Mac 工作桌面：青蛙与小木屋安静常驻右下角，不遮挡工作窗口' },
-        { img: './assets/img/mime-exp-wall.jpg', caption: '原生窗口「我们的照片墙」：成长时间线、故事编辑与一键上墙' },
-        { img: './assets/img/mime-exp-companion.jpg', caption: '画室与 macOS 原生悬浮桌宠同屏体验，保持手绘形象一致' }
+        { img: './assets/img/mime-v9-mac-actions.jpg', caption: 'v9 Mac 实测 6 组高拟真动作：同步敲键、扒住窗沿、舔爪子、踩奶、蜷睡与连点五次炸毛哈气' },
+        { img: './assets/img/mime-v9-actions.jpg', caption: '独立 18 种动作互动体验页：真实敲击键盘或拖拽小窗即可与青蛙实时联动' },
+        { img: './assets/img/mime-exp-desktop.jpg', caption: '真实 Mac 办公桌面实拍：青蛙与小木屋安静常驻右下角，不遮挡工作窗口' }
       ],
       launchUrl: './demos/mime-home/index.html',
-      launchLabel: '体验 Demo →',
+      launchLabel: '体验 v9 完整版 →',
+      secondaryUrl: './demos/mime-home/actions.html',
+      secondaryLabel: '试玩 18 种动作 →',
       caseId: 'mime-home',
       features: [
-        '<strong>宠物肖像画室融合</strong>：内置 5 种高清装裱画幅、6 种画廊背景与 5 种非破坏性手绘滤镜，选好后一键带进桌面。',
-        '<strong>零畸形 MiRig 动作</strong>：支持坐好、摸摸头（爱心）、招手、歪头、伸懒腰、跳一跳与打盹 7 种 60fps 连贯姿态。',
-        '<strong>四主题温馨小屋</strong>：串联桌面陪伴、客厅照片墙、后花园、拆礼物与可导出 .ics 的下班清单。',
-        '<strong>隐私与脱敏分级</strong>：拆分为个人纪念版与公开大众展示版，对外零私人合照，全部数据本地离线运行。'
+        '<strong>柔光写实 × 水彩双风格 + 实拍对照</strong>：v9 上线高还原写实青蛙与水彩原画自由切换，画室支持真实照片并排对照、5 种装裱画幅与 5 种非破坏性滤镜。',
+        '<strong>18 种高拟真工作与日常动作</strong>：支持同步敲键、追视鼠标、趴在窗上、扒住窗沿 4 种工作态互动，及舔爪、多关节散步、蜷睡惊醒、翻肚皮、踩奶、飞机耳与连点五次「棘背龙哈气」（含音效）。',
+        '<strong>5 主题奶油花园小屋与 18 图毛毡墙</strong>：新增奶油花园（奶油黄×鼠尾草绿）18 图毛毡照片墙，串联 5 套主题小屋、成长时间线、拆礼物、可导出 .ics 的下班清单与后花园。',
+        '<strong>原生 Mac 窗口跟随 + 隐私脱敏分级</strong>：Swift 原生客户端支持窗口吸附与键鼠感知；Web 版拆分为个人纪念版与零私人合照的大众免费展示版，纯离线运行。'
       ],
       designWhy: [
-        '<strong>源于真实情感需求</strong>：养猫人写代码/写论文时常想念家里的猫，但市面桌宠都是陌生通用形象，缺少专属连接。',
-        '<strong>克制与低打扰优先</strong>：工作场景最怕被弹窗打断，因此把“可静音、可一键隐藏、断网仍可陪伴”设为第一原则。',
-        '<strong>敢于去掉付费 API 门槛</strong>：v4 跑通云端 API 后，v5–v6 转向免费手绘工作流与本地去背，让任何人零成本就能试玩。'
+        '<strong>源于真实情感需求</strong>：养猫人写代码/写论文时常想念家里的猫，v9 进一步用高还原写实形象、同步敲键与窗口扒沿让陪伴感真正融入工作流。',
+        '<strong>克制与低打扰优先</strong>：工作场景最怕被弹窗打断，因此把“可静音、可一键隐藏、断网仍可陪伴、点击透明穿透”设为第一原则。',
+        '<strong>敢于做减法与持续打磨</strong>：v5–v6 砍掉付费 API 门槛降低分发阻力后，v7–v9 把全部精力投入在动作生命感、多关节物理与温暖空间体验的细节打磨上。'
       ]
     },
     {

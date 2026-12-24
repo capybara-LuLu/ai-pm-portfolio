@@ -167,6 +167,9 @@
         const demoBtn = p.demoUrl
           ? `<a href="${p.demoUrl}" target="_blank" rel="noopener" class="btn btn-outline-brown">${p.demoLabel || '在线体验 Demo ↗'}</a>`
           : '';
+        const secDemoBtn = p.secondaryDemoUrl
+          ? `<a href="${p.secondaryDemoUrl}" target="_blank" rel="noopener" class="btn btn-ghost">${p.secondaryDemoLabel || '动作体验 ↗'}</a>`
+          : '';
 
         return `
           <article class="featured-card ${PAGE === 'home' ? 'reveal' : ''}">
@@ -184,6 +187,7 @@
               <div class="featured-actions">
                 <a href="${caseUrl}" ${targetAttrs} class="btn btn-primary">阅读完整复盘 ${arrow}</a>
                 ${demoBtn}
+                ${secDemoBtn}
               </div>
             </div>
           </article>
@@ -366,7 +370,10 @@
       .join('');
 
     const demoCta = project.demoUrl
-      ? `<a href="${project.demoUrl}" target="_blank" rel="noopener" class="btn btn-primary">${project.demoLabel || '在线体验 Demo ↗'}</a>`
+      ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
+           <a href="${project.demoUrl}" target="_blank" rel="noopener" class="btn btn-primary">${project.demoLabel || '在线体验 Demo ↗'}</a>
+           ${project.secondaryDemoUrl ? `<a href="${project.secondaryDemoUrl}" target="_blank" rel="noopener" class="btn btn-outline-brown">${project.secondaryDemoLabel || '动作体验 ↗'}</a>` : ''}
+         </div>`
       : '';
 
     bodyEl.innerHTML = `
@@ -554,6 +561,7 @@
                   <p>${d.oneLiner}</p>
                   <div class="featured-actions">
                     <a href="${d.launchUrl}" target="_blank" rel="noopener" class="btn btn-primary">${d.launchLabel}</a>
+                    ${d.secondaryUrl ? `<a href="${d.secondaryUrl}" target="_blank" rel="noopener" class="btn btn-outline-brown">${d.secondaryLabel || '动作体验 →'}</a>` : ''}
                     ${caseBtn}
                   </div>
                 </div>
@@ -719,6 +727,7 @@
       </div>
       <div class="demo-modal-foot">
         ${deepLinkBtn}
+        ${demo.secondaryUrl ? `<a href="${demo.secondaryUrl}" target="_blank" rel="noopener" class="btn btn-outline-brown">${demo.secondaryLabel || '试玩 18 种动作 ↗'}</a>` : ''}
         <a href="${demo.launchUrl}" target="_blank" rel="noopener" class="btn btn-primary">${demo.launchLabel}</a>
       </div>
     `;
