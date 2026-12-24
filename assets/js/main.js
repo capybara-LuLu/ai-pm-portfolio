@@ -137,6 +137,80 @@
     }
   }
 
+  function buildPromoVideoHtml(pv, compact) {
+    if (!pv) return '';
+    const chaptersHtml = pv.chapters
+      ? `<ul class="promo-chapters">${pv.chapters
+          .map(([t, txt]) => `<li><span class="promo-time">${t}</span><span>${txt}</span></li>`)
+          .join('')}</ul>`
+      : '';
+    return `
+      <div class="promo-video-card ${compact ? 'is-compact' : ''}">
+        <div class="promo-video-frame">
+          <video controls playsinline preload="metadata" poster="${pv.poster}">
+            <source src="${pv.src}" type="video/mp4">
+            您的浏览器暂不支持 HTML5 视频播放。
+          </video>
+          <span class="promo-duration-pill">${pv.duration || '00:33'} · 含 BGM</span>
+        </div>
+        <div class="promo-video-info">
+          <span class="badge-brown">${pv.badge || 'PROMO VIDEO'}</span>
+          <h4>${pv.title}</h4>
+          <p>${pv.desc}</p>
+          ${chaptersHtml}
+        </div>
+      </div>`;
+  }
+
+  let videoModalEl = null;
+  function ensureVideoModal() {
+    if (videoModalEl) return videoModalEl;
+    const div = document.createElement('div');
+    div.className = 'modal-backdrop';
+    div.id = 'promoVideoModal';
+    div.hidden = true;
+    div.setAttribute('aria-hidden', 'true');
+    div.setAttribute('role', 'dialog');
+    div.setAttribute('aria-modal', 'true');
+    div.innerHTML = `
+      <div class="video-modal-sheet">
+        <div class="demo-sheet-header">
+          <div>
+            <span class="badge-brown" id="vModalBadge">PROMO VIDEO</span>
+            <h3 id="vModalTitle">宣传视频</h3>
+          </div>
+          <button type="button" class="close-btn" id="closeVideoModal" aria-label="关闭视频">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="video-modal-body" id="vModalBody"></div>
+      </div>`;
+    document.body.appendChild(div);
+    $('#closeVideoModal', div).addEventListener('click', () => hideModal(div));
+    div.addEventListener('click', (e) => {
+      if (e.target === div) hideModal(div);
+    });
+    videoModalEl = div;
+    return div;
+  }
+
+  function openVideoModal(project) {
+    if (!project || !project.promoVideo) return;
+    const modal = ensureVideoModal();
+    const pv = project.promoVideo;
+    $('#vModalBadge', modal).textContent = pv.badge || 'PROMO VIDEO';
+    $('#vModalTitle', modal).textContent = pv.title;
+    $('#vModalBody', modal).innerHTML = `
+      ${buildPromoVideoHtml(pv, true)}
+      <div class="demo-modal-foot" style="margin-top:16px">
+        ${project.secondaryDemoUrl ? `<a href="${project.secondaryDemoUrl}" target="_blank" rel="noopener" class="btn btn-outline-brown">${project.secondaryDemoLabel || '试玩 18 种动作 ↗'}</a>` : ''}
+        ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener" class="btn btn-primary">${project.demoLabel || '在线体验 Demo ↗'}</a>` : ''}
+      </div>`;
+    showModal(modal);
+    const v = $('video', modal);
+    if (v) v.play().catch(() => {});
+  }
+
   /* ------------------------------------------------------------------------
      3. 渲染深度项目复盘列表（首页点击另开独立页，projects.html 内部直跳）
      ------------------------------------------------------------------------ */
@@ -170,6 +244,9 @@
         const secDemoBtn = p.secondaryDemoUrl
           ? `<a href="${p.secondaryDemoUrl}" target="_blank" rel="noopener" class="btn btn-ghost">${p.secondaryDemoLabel || '动作体验 ↗'}</a>`
           : '';
+        const videoBtn = p.promoVideo
+          ? `<button type="button" class="btn btn-ghost promo-trigger-btn" data-open-video="${p.id}">▶ 观看 33s 宣传片</button>`
+          : '';
 
         return `
           <article class="featured-card ${PAGE === 'home' ? 'reveal' : ''}">
@@ -188,12 +265,20 @@
                 <a href="${caseUrl}" ${targetAttrs} class="btn btn-primary">阅读完整复盘 ${arrow}</a>
                 ${demoBtn}
                 ${secDemoBtn}
+                ${videoBtn}
               </div>
             </div>
           </article>
         `;
       })
       .join('');
+
+    $$('[data-open-video]', container).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const proj = DATA.featuredProjects.find((x) => x.id === btn.dataset.openVideo);
+        if (proj) openVideoModal(proj);
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -419,6 +504,7 @@
         </div>
       </div>
 
+      ${project.promoVideo ? `<div class="case-block"><div class="case-block-head"><span class="badge-brown">PROMO FILM</span><h3>产品宣传片：33 秒实机体验（含 BGM）</h3></div>${buildPromoVideoHtml(project.promoVideo, false)}</div>` : ''}
       ${realExpHtml}
       ${outputShowcaseHtml}
 
@@ -566,6 +652,7 @@
                   </div>
                 </div>
               </div>
+              ${d.promoVideo ? buildPromoVideoHtml(d.promoVideo, true) : ''}
               ${realStrip}
               ${extraOutput}
               <div class="demo-two-col">
@@ -713,6 +800,7 @@
       <div class="demo-modal-preview">
         <img src="${demo.img}" alt="${demo.title} 界面截图">
       </div>
+      ${demo.promoVideo ? buildPromoVideoHtml(demo.promoVideo, true) : ''}
       ${realStripModal}
       ${extraBlock}
       <div class="demo-two-col">
@@ -951,9 +1039,10 @@
 
   function hideModal(el) {
     if (!el || el.hidden) return;
+    el.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (_) {} });
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    const anyOpen = [demoModal, lightboxModal].some((m) => m && !m.hidden);
+    const anyOpen = [demoModal, lightboxModal, videoModalEl].some((m) => m && !m.hidden);
     if (!anyOpen) document.body.classList.remove('modal-open');
   }
 
@@ -973,6 +1062,7 @@
     if (e.key === 'Escape') {
       hideModal(lightboxModal);
       hideModal(demoModal);
+      hideModal(videoModalEl);
     } else if (lightboxModal && !lightboxModal.hidden) {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();

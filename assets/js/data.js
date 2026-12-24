@@ -45,6 +45,20 @@ window.PORTFOLIO_DATA = {
       demoLabel: '在线体验 v9 完整版 ↗',
       secondaryDemoUrl: './demos/mime-home/actions.html',
       secondaryDemoLabel: '试玩 18 种动作实验室 ↗',
+      promoVideo: {
+        src: './assets/video/mime-promo.mp4',
+        poster: './assets/img/mime-promo-poster.jpg',
+        duration: '00:33',
+        badge: 'PROMO VIDEO · 33s 实机宣传片（含 BGM）',
+        title: '把自家小狸花做成电子桌宠：33 秒看懂 MiMepet 咪咪之家',
+        desc: '真实录屏呈现原生 Mac 桌宠的日常陪伴魅力——右键呼出 18 项高拟真动作、照片变桌宠画室、奶油花园 18 图照片墙、蜷睡惊醒与趴在活跃工作窗口顶部的治愈瞬间（建议开启声音观看）。',
+        chapters: [
+          ['00:00', 'Mac 桌面实机右键菜单：18 种高拟真动作一键呼出'],
+          ['00:04', '从封面与肖像画室出发：把自家毛孩子接进电脑'],
+          ['00:10', '推门进入奶油花园小屋：18 图毛毡照片墙与地毯礼盒'],
+          ['00:18', '蜷睡惊醒、趴在工作窗口顶部与炸毛哈气趣味彩蛋']
+        ]
+      },
       highlights: [
         { k: '核心方法', v: 'AI 与本地确定性边界切分' },
         { k: '迭代深度', v: 'v1 → v9 九轮深度演进' },
@@ -384,6 +398,19 @@ window.PORTFOLIO_DATA = {
       launchLabel: '体验 v9 完整版 →',
       secondaryUrl: './demos/mime-home/actions.html',
       secondaryLabel: '试玩 18 种动作 →',
+      promoVideo: {
+        src: './assets/video/mime-promo.mp4',
+        poster: './assets/img/mime-promo-poster.jpg',
+        duration: '00:33',
+        badge: 'PROMO VIDEO · 33s 实机宣传片（含 BGM）',
+        title: '33 秒实机宣传片：把自家小狸花做成电子桌宠',
+        desc: '一镜看懂 Mac 原生 18 种互动、肖像画室、奶油花园 18 图照片墙，以及青蛙蜷睡惊醒、趴在工作窗口顶部的治愈实机表现（含 BGM，支持全屏播放）。',
+        chapters: [
+          ['00:00', 'Mac 桌面右键 18 项互动动作实机演示'],
+          ['00:10', '奶油花园小屋与 18 图毛毡照片墙'],
+          ['00:18', '蜷睡被吵醒、窗口顶趴卧与炸毛哈气彩蛋']
+        ]
+      },
       caseId: 'mime-home',
       features: [
         '<strong>柔光写实 × 水彩双风格 + 实拍对照</strong>：v9 上线高还原写实青蛙与水彩原画自由切换，画室支持真实照片并排对照、5 种装裱画幅与 5 种非破坏性滤镜。',
